@@ -105,6 +105,12 @@ public class ArgsUtil {
 							name = sarg.substring(2);// cut off the dashes --
 							values = null;
 						}
+					} else if (isSingleDashLongOption(sarg)) {
+						// single-dash long option name, e.g. find -name "*.txt"
+						isOperandValue = false;
+						add(optionsKey, map, name, values);
+						name = sarg.substring(1);// cut off the dash -
+						values = null;
 					} else if (sarg.startsWith("-") && !isDigit(sarg, 1)) {
 						isOperandValue = false;
 						// a short option name string
@@ -136,6 +142,26 @@ public class ArgsUtil {
 	
 	private static boolean isDigit(String s, int pos) {
 		return s.length() > pos && Character.isDigit(s.charAt(pos));
+	}
+
+	private static boolean isSingleDashLongOption(String sarg) {
+		// Support common single-dash long options used by unix4j commands (e.g. find -name, -type, -size).
+		// Keep short option bundles like "-laR" working.
+		if (sarg == null || !sarg.startsWith("-") || sarg.startsWith("--") || sarg.length() <= 2) {
+			return false;
+		}
+		if (isDigit(sarg, 1)) {
+			return false;
+		}
+		for (int i = 1; i < sarg.length(); i++) {
+			if (!Character.isLetter(sarg.charAt(i))) {
+				return false;
+			}
+		}
+		final String name = sarg.substring(1);
+		return "name".equals(name) || "type".equals(name) || "size".equals(name)
+				|| "regex".equals(name) || "path".equals(name)
+				|| "print0".equals(name) || "time".equals(name);
 	}
 
 	private static String getDefaultKey(Map<String, List<Object>> map, List<String> defaultKeys) {
