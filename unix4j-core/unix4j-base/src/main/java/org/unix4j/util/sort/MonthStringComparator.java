@@ -89,16 +89,48 @@ public class MonthStringComparator implements Comparator<CharSequence> {
 	}
 
 	private static final boolean equalsIgnoreCase(String s1, CharSequence s2, int start, int end) {
-		if (end - start != s1.length()) {
+		// exact match
+		if (equalsIgnoreCase(s1, 0, s1.length(), s2, start, end)) {
+			return true;
+		}
+		// ignore trailing dots in month symbol (e.g. German "Jan." matches "Jan"/"JAN")
+		final int s1Len = trimmedMonthLength(s1);
+		if (s1Len != s1.length() && equalsIgnoreCase(s1, 0, s1Len, s2, start, end)) {
+			return true;
+		}
+		// tolerate locale/JDK short-month variations (e.g. "März" vs "MÄR", "Sept." vs "SEP")
+		final int len2 = end - start;
+		final int minLen = Math.min(s1Len, len2);
+		return minLen >= 3 && len2 <= s1Len && startsWithIgnoreCase(s1, 0, s1Len, s2, start, end, len2);
+	}
+
+	private static final boolean equalsIgnoreCase(CharSequence s1, int start1, int end1, CharSequence s2, int start2, int end2) {
+		if ((end1 - start1) != (end2 - start2)) {
 			return false;
 		}
-		for (int i = start; i < end; i++) {
-			if (!equalsIgnoreCase(s1.charAt(i - start), s2.charAt(i))) {
+		return startsWithIgnoreCase(s1, start1, end1, s2, start2, end2, end1 - start1);
+	}
+
+	private static final boolean startsWithIgnoreCase(CharSequence s1, int start1, int end1, CharSequence s2, int start2, int end2, int len) {
+		if ((end1 - start1) < len || (end2 - start2) < len) {
+			return false;
+		}
+		for (int i = 0; i < len; i++) {
+			if (!equalsIgnoreCase(s1.charAt(start1 + i), s2.charAt(start2 + i))) {
 				return false;
 			}
 		}
 		return true;
 	}
+
+	private static int trimmedMonthLength(String s) {
+		int end = s.length();
+		while (end > 0 && s.charAt(end - 1) == '.') {
+			end--;
+		}
+		return end;
+	}
+
 	private static final boolean equalsIgnoreCase(char ch1, char ch2) {
 		return Character.toUpperCase(ch1) == Character.toUpperCase(ch2);
 	}
