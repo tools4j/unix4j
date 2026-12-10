@@ -216,6 +216,19 @@ public class ArgsUtilTest {
 	}
 
 	@Test
+	public void testFindWithSingleDashLongOptionName() {
+		expect("name", "*.txt");
+		actual("-name", "*.txt");
+	}
+
+	@Test
+	public void testFindWithSingleDashLongOptionNameAndPath() {
+		expect(DEFAULT, ".");
+		expect("name", "*.txt");
+		actual(".", "-name", "*.txt");
+	}
+
+	@Test
 	public void testEmpty() {
 		expected = Collections.emptyMap();
 		actual();
