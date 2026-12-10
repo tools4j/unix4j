@@ -66,6 +66,19 @@ public class ArgsUtil {
 	 * "-i" "error" "--paths" "*"                  --> {"options":["i"], "pattern":["error"], paths:["*"]}
 	 * "--ignoreCase" "--paths" "*" "--" "error"   --> {"options":["ignoreCase"], "pattern":["error"], paths:["*"]}
 	 * </pre>
+	 * <p>
+	 * String args that could be passed as arguments to the {@code find} command
+	 * which supports single-dash long options (e.g. -name, -type, -size, -regex,
+	 * -path, -print0, -time) in addition to the standard double-dash long options
+	 * and short option bundles, with {@code optionsKey="options"} and 
+	 * {@code defaultKeys=["path"]}:
+	 * 
+	 * <pre>
+	 * "-name" "*.txt"                      --> {"options":["name"], "path":["*.txt"]}
+	 * "-type" "f" "-name" "*.java"         --> {"options":["type", "name"], "path":["*.java"]}
+	 * "--name" "*.txt" "--path" "."        --> {"options":["name"], "path":["."]}
+	 * "." "-name" "*.txt"                  --> {"options":["name"], "path":[".", "*.txt"]}
+	 * </pre>
 	 * 
 	 * @param optionsKey
 	 *            the map key to use for options aka no-value operands

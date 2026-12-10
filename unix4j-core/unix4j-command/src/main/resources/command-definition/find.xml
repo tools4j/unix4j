@@ -19,8 +19,11 @@
 			arguments and writes the file names to the standard output. 
 			
 			Options can be specified by acronym (with a leading dash "-") or by 
-			long name (with two leading dashes "--"). Operands other than the 
-			default "--name" operand have to be prefixed with the operand name. 
+			long name (with two leading dashes "--"). Additionally, certain 
+			commonly used long options (name, type, size, regex, path, print0, 
+			time) can also be specified with a single leading dash (e.g. -name, 
+			-type, -size). Operands other than the default "--name" operand 
+			have to be prefixed with the operand name. 
 			
 			The files names written to the output are relative paths referring
 			to the working directory (or -- if provided -- relative to the path 
@@ -301,9 +304,12 @@
 		<operand name="args" type="String...">
 			String arguments defining the options and operands for the command. 
 			Options can be specified by acronym (with a leading dash "-") or by 
-			long name (with two leading dashes "--"). Operands other than the
-			default "--path" operand have to be prefixed with the operand name
-			(e.g. "--name" for subsequent path operand values).
+			long name (with two leading dashes "--"). Additionally, certain 
+			commonly used long options (name, type, size, regex, path, print0, 
+			time) can also be specified with a single leading dash (e.g. -name, 
+			-type, -size). Operands other than the default "--path" operand 
+			have to be prefixed with the operand name (e.g. "--name" for 
+			subsequent path operand values).
 		</operand>
 		<operand name="options" type="FindOptions">
 			Options for the file search.

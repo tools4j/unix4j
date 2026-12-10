@@ -8,7 +8,10 @@ import java.util.Locale;
 
 /**
  * A comparator Months: (unknown) < 'JAN' < ... < 'DEC'. The current locale
- * determines the month spellings.
+ * determines the month spellings. Supports locale-specific variations such
+ * as trailing dots in month abbreviations (e.g. German "Jan.", "Feb.", etc.),
+ * case-insensitive matching, and short-month variations (e.g. "März" vs "MÄR",
+ * "Sept." vs "SEP").
  */
 public class MonthStringComparator implements Comparator<CharSequence> {
 
