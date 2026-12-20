@@ -29,9 +29,9 @@ class LsCommand extends AbstractCommand<LsArguments> {
 		} else if (args.isPathsSet()) {
 			return FileUtil.expandFiles(context.getCurrentDirectory(), args.getPaths());
 		}
-		//no input files or paths ==> use just the current directory
+		//no input files or paths ==> same as ".", so that ".." stays within the current directory
 		final ArrayList<File> list = new ArrayList<File>(1);
-		list.add(context.getCurrentDirectory());
+		list.add(new File(context.getCurrentDirectory(), "."));
 		return list;
 	}
 
@@ -100,7 +100,8 @@ class LsCommand extends AbstractCommand<LsArguments> {
 		}
 		//print directory files and recurse if necessary
 		for (File file : files) {
-			if (allFiles || !file.isHidden()) {
+			//files given as arguments (parent == null) are never filtered out as hidden
+			if (allFiles || parent == null || !file.isHidden()) {
 				if (file.isDirectory() && parent == null && !args.isRecurseSubdirs()) {
 					if (!listFiles(relativeTo, file, FileUtil.toList(file.listFiles()), output, args)) {
 						return false;
@@ -118,7 +119,7 @@ class LsCommand extends AbstractCommand<LsArguments> {
 		//recurse subdirs now
 		if (args.isRecurseSubdirs()) {
 			for (File file : files) {
-				if (allFiles || !file.isHidden()) {
+				if (allFiles || parent == null || !file.isHidden()) {
 					if (file.isDirectory() && (parent == null || !file.equals(parent) && !file.equals(parent.getParentFile()))) {
 						if (!listFiles(relativeTo, file, FileUtil.toList(file.listFiles()), output, args)) {
 							return false;
