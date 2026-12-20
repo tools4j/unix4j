@@ -31,7 +31,7 @@ class LsFormatterDirectoryHeader implements LsFormatter {
 
 	@Override
 	public boolean writeFormatted(File relativeTo, File file, LsArguments args, LineProcessor output) {
-		String relativePath = FileUtil.getRelativePath(relativeTo, file);
+		String relativePath = FileUtil.getRelativePath(relativeTo, file).replaceFirst("^(\\./)+(?=\\.?[^/])", "");
 		if (!relativePath.startsWith(".") && !relativePath.startsWith("/")) {
 			relativePath = "./" + relativePath;
 		}
