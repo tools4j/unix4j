@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<command-def	xmlns="http://www.unix4j.org/command-def" 
+				xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				xsi:schemaLocation="http://www.unix4j.org/command-def command-def.xsd">
+	
+	<command name="mv" class="org.unix4j.unix.Mv" package="org.unix4j.unix.mv"/>
+	<name>
+		mv - move (rename) files
+	</name>
+	<synopsis>
+		GNU:		mv [OPTION]... [-T] SOURCE DEST
+					mv [OPTION]... SOURCE... DIRECTORY
+					mv [OPTION]... -t DIRECTORY SOURCE...
+		CURRENT:	mv [-bfnTuv] [--suffix SUFFIX] SOURCE DEST
+					mv [-bfnuv] [--suffix SUFFIX] SOURCE... DIRECTORY
+					mv [-bfnuv] [--suffix SUFFIX] --targetDirectory DIRECTORY --paths SOURCE...
+	</synopsis>
+	<description ref="mv.html"/>
+	<notes/>
+	<methods>
+		<method args="args" usesStandardInput="false">
+			Moves the files specified as arguments; the last argument is the
+			target. Options can be specified by acronym (with a leading dash
+			"-") or by long name (with two leading dashes "--"). Source
+			arguments are expanded if wildcards are used.
+		</method>
+		<method args="files" usesStandardInput="false">
+			Moves the specified files; the last file is the target.
+		</method>
+		<method args="options,files" usesStandardInput="false">
+			Moves the specified files; the last file is the target. The given
+			options define the details of the operation.
+		</method>
+		<method args="options,paths" usesStandardInput="false">
+			Moves the files specified by the path arguments; the last path is the
+			target. Source paths are expanded if wildcards are used. The given
+			options define the details of the operation.
+		</method>
+	</methods>
+	<options>
+		<option name="backup" acronym="b">
+			Make a backup of each existing destination file before it is 
+			overwritten. The backup file name is the destination name plus the 
+			backup suffix ("~" unless set with the suffix operand or the
+			SIMPLE_BACKUP_SUFFIX environment variable). Cannot be combined with 
+			noClobber.
+		</option>
+		<option name="force" acronym="f" exclusiveGroup="fn">
+			Do not prompt before overwriting (this is the default behavior). 
+			If more than one of -f and -n is specified, only the final one 
+			takes effect.
+		</option>
+		<option name="noClobber" acronym="n" exclusiveGroup="fn">
+			Do not overwrite an existing file; the corresponding source is 
+			left untouched.
+		</option>
+		<option name="noTargetDirectory" acronym="T">
+			Treat DEST as a normal file, never as a directory to move into.
+		</option>
+		<option name="update" acronym="u">
+			Move only when the source file is newer than the destination file 
+			or when the destination file is missing.
+		</option>
+		<option name="verbose" acronym="v">
+			Explain what is being done: a line "renamed 'source' -&gt; 'dest'" 
+			is written to the output for every moved file.
+		</option>
+	</options>
+	<operands default="paths">
+		<operand name="files" type="java.io.File...">
+			The source files followed by the target; relative paths are not 
+			resolved (use the string path arguments to enable relative path 
+			resolving based on the current working directory).
+		</operand>
+		<operand name="paths" type="String...">
+			Path names of the source files followed by the target path; 
+			wildcards * and ? are supported for the sources; relative paths are 
+			resolved on the basis of the current working directory.
+		</operand>
+		<operand name="args" type="String...">
+			String arguments defining the options and the file operands for the 
+			command. Options can be specified by acronym (with a leading dash 
+			"-") or by long name (with two leading dashes "--"). Source 
+			arguments are expanded if wildcards are used.
+		</operand>
+		<operand name="targetDirectory" type="String">
+			Move all sources into this directory (GNU option -t). When 
+			specified, all path operands are sources. Use in the args form as
+			{@code "--targetDirectory", dir, "--paths", sources...}.
+		</operand>
+		<operand name="suffix" type="String">
+			Override the usual backup suffix (GNU option -S). Use in the args 
+			form as {@code "-b", "--suffix", ".bak", "--paths", ...}.
+		</operand>
+		<operand name="options" type="MvOptions">
+			Options for the mv command.
+		</operand>
+	</operands>
+</command-def>
