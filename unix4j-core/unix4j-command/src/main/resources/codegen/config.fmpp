@@ -15,6 +15,7 @@ data: {
         ../../command-definition/grep.xml
         ../../command-definition/head.xml
         ../../command-definition/ls.xml
+        ../../command-definition/mv.xml
         ../../command-definition/sed.xml
         ../../command-definition/sort.xml
         ../../command-definition/tail.xml
@@ -32,6 +33,7 @@ data: {
         ../../command-definition/grep.xml
         ../../command-definition/head.xml
         ../../command-definition/ls.xml
+        ../../command-definition/mv.xml
         ../../command-definition/sed.xml
         ../../command-definition/sort.xml
         ../../command-definition/tail.xml
